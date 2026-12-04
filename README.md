@@ -24,50 +24,6 @@ This repository implements an end-to-end, leakage-controlled computational frame
 
 ---
 
-## Repository Structure
-
-```text
-chiral-interaction-mpnn/
-├── 01_data_restructuring/     # Cleaning, solvent/CSP standardization, cross-DB join, ML exports
-│   ├── chirsep_explore.py
-│   ├── qgeo_explore_atrop.py
-│   └── make_literature_ml_datasets.py
-├── 02_chiral_benchmarks/      # GBDT benchmark ladder, stereo-element detection & diagnostics
-│   ├── featurize_mol.py
-│   ├── stereo_elements.py
-│   ├── featurize_rem3di.py
-│   ├── benchmark.py
-│   ├── run_regression_ladder.py
-│   ├── build_targets.py
-│   ├── compose_resolution.py
-│   ├── domain_diagnostics.py
-│   ├── diagnose_ceiling.py
-│   ├── summarize_runs.py
-│   └── common.py
-├── 03_docking/                # MD CSP receptor builders, mirror-controlled docking & xTB rescoring
-│   ├── build_helix.py
-│   ├── md_receptor.py
-│   ├── pilot_select.py
-│   ├── prep_ligands.py
-│   ├── prep_receptor.py
-│   ├── dock.py
-│   ├── analyze_docking.py
-│   ├── gates.py
-│   ├── reliability.py
-│   └── rescore_xtb.py
-├── 04_chiralNN/               # Conformer signed volumes, parity gates & Chiral MPNN training
-│   ├── 01_prepare_data_and_splits.py
-│   ├── 02_generate_conformers.py
-│   ├── 03_featurise.py
-│   ├── 04_train.py
-│   ├── 05_baselines_and_holdout.py
-│   └── 06_aggregate_seeds.py
-├── LICENSE                    # GNU General Public License v3.0
-└── README.md
-```
-
----
-
 ## Getting Started & Zenodo Data Setup
 
 ### 1. Download Archived Data & Artifacts
