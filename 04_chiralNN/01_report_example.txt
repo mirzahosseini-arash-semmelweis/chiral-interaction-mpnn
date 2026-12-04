@@ -1,0 +1,60 @@
+==============================================================================
+01_prepare_data_and_splits  schema 1.0.0
+data-dir /home/claude/csp_audit/ml_ready
+out-dir  /home/claude/csp_audit/chiralNN/outputs
+==============================================================================
+
+loaded experiments 99,788 rows x 48 cols
+loaded labels      99,788 rows
+loaded solvents    23 entries (19 verified)
+
+[1] drop co2 2,375 and water 356
+    rows 97,057
+
+[2] duplicate_solvent_names remaining 700: repair 691, drop 9
+    rows 97,048
+
+[3] drop rows with unverified or unparseable solvents: 24
+    offending components: ['ch2ch2', 'dea', 'tfa']
+    rows 97,024
+
+[4] y = ln(RT_max/RT_min); identity vs 2*artanh(normalized_ret_diff): True
+    threshold alpha=1.2 -> y >= 0.18232; positives 51,753 (53.34%)
+    secondary alpha=1.1 -> y >= 0.09531; positives 79,652 (82.10%)
+
+[5] CSP: 26 column codes -> 19 csp_keys (codes below 50 rows folded into chemistry_group)
+    folded: AD3->AD (n=27), OD3->OD (n=20), ICH->IC (n=13), IC3->IC (n=22), SC->IC (n=30), OZ3->OZ (n=13), OJ3->OJ (n=12)
+    descriptor matrix rank 9 over 19 csp_keys (10 columns offered)
+
+[6] eluent PCA over solvent-pair identity (42 distinct pairs)
+    elu_pc1 explains 0.6400
+    elu_pc2 explains 0.2643
+    elu_pc3 explains 0.0653
+    modifier_pct imputed on 258 rows; flow_rate on 148
+    composition kept separate from identity so the >20% extrapolation split stays interpretable
+
+[7] Set X keyed on chemistry_group: 1,073 constitutions, 2,460 rows
+    (keyed on Column_std it would be 1,281 constitutions -- particle-size variants are not a CSP contrast)
+    held-out CSP chemistry_groups ['IF', 'OZ', 'OJ', 'AS']: 13,534 rows
+    set_F: 81,582 rows, 81,502 structures, 53.6% positive
+    set_R: 56,885 rows, 56,828 structures, 52.9% positive
+    set_C: 38,503 rows, 38,447 structures, 53.5% positive
+    Set X: 2,460 rows, 44.9% positive (expected lower than Set F -- a second column implies the first failed)
+
+[8] 5-fold greedy size-balanced split on split_group_connected_DOI_and_connectivity
+    4,478 groups, largest 1,994 (2.44% of Set F)
+    fold 0: 16,317 rows (20.00%), 53.6% positive
+    fold 1: 16,317 rows (20.00%), 53.3% positive
+    fold 2: 16,316 rows (20.00%), 53.8% positive
+    fold 3: 16,316 rows (20.00%), 53.8% positive
+    fold 4: 16,316 rows (20.00%), 53.7% positive
+    groups spanning more than one fold: 0 (must be 0)
+    constitutions spanning more than one fold: 0 (non-zero is acceptable only if they share no DOI)
+    composition extrapolation: 12,619 test rows above 20%
+
+wrote setC_structures.csv: 38,447 unique structures for script 02
+
+==============================================================================
+SPLIT LOCK  1fbf61f3ea5095c1d90aa5f2c3482b79fe704185403c27d989cd012d552ffd3b
+Record that hash. Any later run that changes it has changed the split.
+==============================================================================
